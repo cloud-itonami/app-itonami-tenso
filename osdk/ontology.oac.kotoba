@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tenso
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tensomurakumoplanner.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tenso")
+  (:iri-base "https://itonami.cloud/ns/tenso-murakumo-planner#")
+
+  (class :tenso-murakumo-planner/ManifestCell
+    (:extends [:kotoba/Resource])
+    (:implements [:tenso-murakumo-planner/DomainGovernedArtifact])
+    (:primary-key :tenso-murakumo-planner/cellId)
+    (:required [:tenso-murakumo-planner/cellId :tenso-murakumo-planner/cellKey :tenso-murakumo-planner/declaredGates :tenso-murakumo-planner/inputDigest :tenso-murakumo-planner/gateId])
+    (:invariant "No effect is ever produced until every declared gate in the attestation set is satisfied; the planner has no crypto, no network, no storage,")
+    (:meaning "Pure function orchestrator that takes a cell key, attestation set, and input, and returns either a blocked plan with empty effects or a read"))
+
+  (class :tenso-murakumo-planner/AttestationSet
+    (:extends [:kotoba/Resource])
+    (:implements [:tenso-murakumo-planner/DomainGovernedArtifact])
+    (:primary-key :tenso-murakumo-planner/attestationSetId)
+    (:required [:tenso-murakumo-planner/attestationSetId :tenso-murakumo-planner/gateCount :tenso-murakumo-planner/satisfiedGateCount :tenso-murakumo-planner/isComplete :tenso-murakumo-planner/collectedAt])
+    (:invariant "A gate is satisfied if and only if the count of matching attestations meets or exceeds the requiredAttestations threshold declared on the ga")
+    (:meaning "Evaluates whether each gate declaration has received sufficient attestations from the attestation set."))
+
+  (class :tenso-murakumo-planner/GateDeclaration
+    (:extends [:kotoba/Resource])
+    (:implements [:tenso-murakumo-planner/DomainGovernedArtifact])
+    (:primary-key :tenso-murakumo-planner/gateId)
+    (:required [:tenso-murakumo-planner/gateId :tenso-murakumo-planner/gateType :tenso-murakumo-planner/requiredAttestations :tenso-murakumo-planner/isSatisfied :tenso-murakumo-planner/declaredAt :tenso-murakumo-planner/cellId :tenso-murakumo-planner/attestationSetId])
+    (:invariant "Status is 'ready' if and only if every GateDeclaration linked to the plan's manifest cells has isSatisfied equal to true; otherwise status i")
+    (:meaning "Constructs the effect plan object, setting status to blocked or ready and populating the effect list or blocking gate list accordingly."))
+
+  (class :tenso-murakumo-planner/MstPutRecordEffect
+    (:extends [:kotoba/Resource])
+    (:implements [:tenso-murakumo-planner/DomainGovernedArtifact])
+    (:primary-key :tenso-murakumo-planner/effectId)
+    (:required [:tenso-murakumo-planner/effectId :tenso-murakumo-planner/recordKey :tenso-murakumo-planner/recordValue :tenso-murakumo-planner/sequenceIndex :tenso-murakumo-planner/isEmitted :tenso-murakumo-planner/planId])
+    (:invariant "Effects are strictly ordered by sequenceIndex with no gaps or duplicates; the sequence is contiguous from zero to effectCount minus one.")
+    (:meaning "Orders the MST put-record effects by sequence index to ensure deterministic replay of the plan."))
+
+  (class :tenso-murakumo-planner/EffectPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:tenso-murakumo-planner/DomainGovernedArtifact])
+    (:primary-key :tenso-murakumo-planner/planId)
+    (:required [:tenso-murakumo-planner/planId :tenso-murakumo-planner/status :tenso-murakumo-planner/effectCount :tenso-murakumo-planner/blockingGateIds :tenso-murakumo-planner/plannedAt :tenso-murakumo-planner/namespaceId])
+    (:invariant "isComplete is true if and only if satisfiedGateCount equals gateCount; satisfiedGateCount never exceeds gateCount.")
+    (:meaning "Aggregates individual attestations into an AttestationSet and maintains the satisfiedGateCount and isComplete derived fields."))
+
+  (class :tenso-murakumo-planner/MurakumoNamespace
+    (:extends [:kotoba/Resource])
+    (:implements [:tenso-murakumo-planner/DomainGovernedArtifact])
+    (:primary-key :tenso-murakumo-planner/namespaceId)
+    (:required [:tenso-murakumo-planner/namespaceId :tenso-murakumo-planner/fullyQualifiedName :tenso-murakumo-planner/sourceLineCount :tenso-murakumo-planner/hasIo :tenso-murakumo-planner/lastModified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The pure Clojure namespace tenso.murakumo that encapsulates the planner logic with no I/O, crypto, or network dependencies."))
+
+  (relation :tenso-murakumo-planner/declaresGate
+    (:from :tenso-murakumo-planner/ManifestCell)
+    (:to :tenso-murakumo-planner/GateDeclaration)
+    (:foreign-key :tenso-murakumo-planner/cellId))
+
+  (relation :tenso-murakumo-planner/satisfiesGate
+    (:from :tenso-murakumo-planner/AttestationSet)
+    (:to :tenso-murakumo-planner/GateDeclaration)
+    (:foreign-key :tenso-murakumo-planner/attestationSetId))
+
+  (relation :tenso-murakumo-planner/producesEffectPlan
+    (:from :tenso-murakumo-planner/MurakumoNamespace)
+    (:to :tenso-murakumo-planner/EffectPlan)
+    (:foreign-key :tenso-murakumo-planner/namespaceId))
+
+  (relation :tenso-murakumo-planner/containsEffect
+    (:from :tenso-murakumo-planner/EffectPlan)
+    (:to :tenso-murakumo-planner/MstPutRecordEffect)
+    (:foreign-key :tenso-murakumo-planner/planId))
+
+  (relation :tenso-murakumo-planner/gatesManifestCell
+    (:from :tenso-murakumo-planner/GateDeclaration)
+    (:to :tenso-murakumo-planner/ManifestCell)
+    (:foreign-key :tenso-murakumo-planner/gateId))
+
+  (action :tenso-murakumo-planner/register-manifest-cell
+    (:target :tenso-murakumo-planner/ManifestCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new manifest cell with its cell key, declared gates, and input digest into the ontology."))
+
+  (action :tenso-murakumo-planner/collect-attestation
+    (:target :tenso-murakumo-planner/AttestationSet)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds an attestation to the set and re-evaluates whether all declared gates are now satisfied."))
+
+  (action :tenso-murakumo-planner/evaluate-gate-satisfaction
+    (:target :tenso-murakumo-planner/GateDeclaration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-checks whether a gate declaration has sufficient attestations and updates the isSatisfied flag."))
+
+  (action :tenso-murakumo-planner/produce-effect-plan
+    (:target :tenso-murakumo-planner/EffectPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes the Murakumo planner to produce a plan: blocked if any gate is unsatisfied, ready with effects if all gates are attested."))
+
+  (action :tenso-murakumo-planner/emit-ready-effects
+    (:target :tenso-murakumo-planner/MstPutRecordEffect)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks all effects in a ready plan as emitted, transitioning them from planned to dispatched state."))
+
+)

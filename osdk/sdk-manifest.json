@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tenso-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTenso",
+  "ontologySha256": "a5b8e18aba23a1099d4bf4046d0601b9c574ab357edc32d221df8f981c211a3c",
+  "ontologyMetadataSha256": "04bfb1ec4ea1f52cef3b2be6a358f9fc8df6d76e4669ef55f27c00611f0e486b",
+  "sdkTreeSha256": "2e67435b749104b15dbd131ecd8b1f82381e348e4995053af47ca2f461f6cbf3",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c0eba29d0104467d4d13829964d351d3d52d908ef0ce03d478b5f6d926390ae1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "141587d701fcceb3aca8765515b0609a99106d7dd23923e5a99095b783e7cad2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "69f82923d88d91f064d0d39e8edda08a74ea9e09360d08c239f113938bd0ad2f"
+    },
+    {
+      "path": "sdk/ontology/actions/collectAttestation.ts",
+      "sha256": "4dddeda5e2c29b4418e3a69864d7ff2c66f4a7e70ac35d0b6be7da4c8a0dcd19"
+    },
+    {
+      "path": "sdk/ontology/actions/emitReadyEffects.ts",
+      "sha256": "eba17f8b56adac82c1c7f64f139447226aa3460d60715d446931399f077a2982"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateGateSatisfaction.ts",
+      "sha256": "b1fab792bfa23a75c4a50d1f2e0aadfd4e20324028483a3d55df7f0016ebffcd"
+    },
+    {
+      "path": "sdk/ontology/actions/produceEffectPlan.ts",
+      "sha256": "d246e10688b617d6cc18f4dc3e16fc6ace766c79ddbf68d709e55042bc5413e8"
+    },
+    {
+      "path": "sdk/ontology/actions/registerManifestCell.ts",
+      "sha256": "0481489c601bdeb1cda1c914130c0b23f3aef0b5b0842214d28fc2f07f5356f5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "445d8eb28e117a32f62c95ba992929b08f8aca4f7cb8a67b3499a70aaeff2cb9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "99b7c0b6bb3f89a021b1e370f90bc1428cb503a4330a266dde2900c76a37172b"
+    },
+    {
+      "path": "sdk/ontology/objects/AttestationSet.ts",
+      "sha256": "e96b678f38bd8e832f0d1f934d6e9ef1f30ac1baa49d6e7cd7ea769ea5f3acaf"
+    },
+    {
+      "path": "sdk/ontology/objects/EffectPlan.ts",
+      "sha256": "66f822692b8757b9ce252dc6ea78dbdc0e4b2c4438ba6674527cb72122fb59ee"
+    },
+    {
+      "path": "sdk/ontology/objects/GateDeclaration.ts",
+      "sha256": "e355d4ab58042ee62fde90c5b2dafbe1b791e1638285fdce107c6b1095a35793"
+    },
+    {
+      "path": "sdk/ontology/objects/ManifestCell.ts",
+      "sha256": "3bc7e2556bc4baaad9e8e00b304158687e564f281e7c943e7b5b1ad4ae8e15e4"
+    },
+    {
+      "path": "sdk/ontology/objects/MstPutRecordEffect.ts",
+      "sha256": "7ea5425bf041915c989ec9c6f043db37719beb99bd4077c398bf3135814f80df"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoNamespace.ts",
+      "sha256": "7726a3d22cf872ee448e59a374bccaa81e7994c625d2b1b57570e1b891c04292"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
