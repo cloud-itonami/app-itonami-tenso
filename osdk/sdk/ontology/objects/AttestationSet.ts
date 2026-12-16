@@ -17,29 +17,43 @@ import type {
 
 export namespace AttestationSet {
   export type PropertyKeys =
-    | 'attestationSetId'
+    | 'attestationCount'
+    | 'attestationId'
+    | 'canonicalTargetId'
     | 'collectedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateCount'
     | 'governanceStatus'
-    | 'isComplete'
-    | 'satisfiedGateCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly satisfiedGates: GateDeclaration.ObjectSet;
+    readonly gate: GateDeclaration.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationSetId'
+     *   display name: 'AttestationCount'
      */
-    readonly attestationSetId: $PropType['string'];
+    readonly attestationCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttestationId'
+     */
+    readonly attestationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +75,15 @@ export namespace AttestationSet {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GateCount'
+     *   display name: 'ExecutionMode'
      */
-    readonly gateCount: $PropType['integer'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +93,15 @@ export namespace AttestationSet {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SatisfiedGateCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly satisfiedGateCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +135,16 @@ export interface AttestationSet extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AttestationSet';
-  primaryKeyApiName: 'attestationSetId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AttestationSet.ObjectSet;
     props: AttestationSet.Props;
     linksType: AttestationSet.Links;
     strictProps: AttestationSet.StrictProps;
-    requiredProps: 'attestationSetId';
+    requiredProps: 'entityId';
     apiName: 'AttestationSet';
-    description: 'A collection of attestations that must satisfy all declared gates before the planner emits effects.';
+    description: 'A collection of cryptographic attestations that must satisfy all declared gates before effects are produced.';
     displayName: 'Attestation Set';
     icon: {
       type: 'blueprint';
@@ -139,24 +153,36 @@ export interface AttestationSet extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      satisfiedGates: $ObjectMetadata.Link<GateDeclaration, true>;
+      gate: $ObjectMetadata.Link<GateDeclaration, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attestationSetId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationSetId'
+       *   display name: 'AttestationCount'
        */
-      attestationSetId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      attestationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttestationId'
+       */
+      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,15 +204,15 @@ export interface AttestationSet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateCount'
+       *   display name: 'ExecutionMode'
        */
-      gateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +222,15 @@ export interface AttestationSet extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'OntologyVerificationState'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SatisfiedGateCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      satisfiedGateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +246,7 @@ export interface AttestationSet extends $ObjectTypeDefinition {
     };
     rid: 'ri.AttestationSet';
     status: 'ACTIVE';
-    titleProperty: 'attestationSetId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const AttestationSet = {
   type: 'object',
   apiName: 'AttestationSet',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attestationSetId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AttestationSet',

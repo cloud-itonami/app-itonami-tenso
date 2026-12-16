@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { MurakumoNamespace } from './MurakumoNamespace.js';
 import type { GateDeclaration } from './GateDeclaration.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +20,41 @@ import type {
 
 export namespace ManifestCell {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
+    | 'cellIndex'
     | 'cellKey'
     | 'createdAt'
-    | 'declaredGates'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'gateId'
     | 'governanceStatus'
-    | 'inputDigest'
+    | 'mstOperation'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaredGatesViaDeclaresGate: GateDeclaration.ObjectSet;
-    readonly gatingDeclaration: $SingleLinkAccessor<GateDeclaration>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly gates: $SingleLinkAccessor<GateDeclaration>;
+    readonly namespace: MurakumoNamespace.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellIndex'
+     */
+    readonly cellIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +70,15 @@ export namespace ManifestCell {
     /**
      *   property status: active
      *
-     *   display name: 'DeclaredGates'
-     */
-    readonly declaredGates: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,21 +88,33 @@ export namespace ManifestCell {
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InputDigest'
+     *   display name: 'MstOperation'
      */
-    readonly inputDigest: $PropType['string'] | undefined;
+    readonly mstOperation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadDigest'
+     */
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -122,16 +148,16 @@ export interface ManifestCell extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ManifestCell';
-  primaryKeyApiName: 'cellId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ManifestCell.ObjectSet;
     props: ManifestCell.Props;
     linksType: ManifestCell.Links;
     strictProps: ManifestCell.StrictProps;
-    requiredProps: 'cellId';
+    requiredProps: 'entityId';
     apiName: 'ManifestCell';
-    description: 'A single cell within a manifest that declares the expected content and gate requirements for a transfer unit.';
+    description: 'A single cell within a Murakumo manifest that declares the intended MST put-record operation and its required gates.';
     displayName: 'Manifest Cell';
     icon: {
       type: 'blueprint';
@@ -140,25 +166,33 @@ export interface ManifestCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaredGatesViaDeclaresGate: $ObjectMetadata.Link<GateDeclaration, true>;
-      gatingDeclaration: $ObjectMetadata.Link<GateDeclaration, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      gates: $ObjectMetadata.Link<GateDeclaration, false>;
+      namespace: $ObjectMetadata.Link<MurakumoNamespace, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cellId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellIndex'
+       */
+      cellIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,15 +208,15 @@ export interface ManifestCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclaredGates'
-       */
-      declaredGates: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,21 +226,33 @@ export interface ManifestCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InputDigest'
+       *   display name: 'MstOperation'
        */
-      inputDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      mstOperation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadDigest'
+       */
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,7 +268,7 @@ export interface ManifestCell extends $ObjectTypeDefinition {
     };
     rid: 'ri.ManifestCell';
     status: 'ACTIVE';
-    titleProperty: 'cellId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -232,7 +278,7 @@ export const ManifestCell = {
   type: 'object',
   apiName: 'ManifestCell',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cellId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ManifestCell',

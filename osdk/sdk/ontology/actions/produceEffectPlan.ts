@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace produceEffectPlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blockingGateIds: {
-      displayName: 'BlockingGateIds';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +35,12 @@ export namespace produceEffectPlan {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,8 +53,8 @@ export namespace produceEffectPlan {
       nullable: false;
       type: 'string';
     };
-    namespaceId: {
-      displayName: 'NamespaceId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,17 +65,29 @@ export namespace produceEffectPlan {
       nullable: false;
       type: 'string';
     };
-    plannedAt: {
-      displayName: 'PlannedAt';
+    producedAt: {
+      displayName: 'ProducedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     status: {
       displayName: 'Status';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    totalPayloadBytes: {
+      displayName: 'TotalPayloadBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,10 @@ export namespace produceEffectPlan {
   };
 
   /**
-   * Invokes the Murakumo planner to produce a plan: blocked if any gate is unsatisfied, ready with effects if all gates are attested.
+   * Runs the tenso.murakumo planner: if all gates are satisfied, produces a ready plan with MST put-record effects; otherwise produces a blocked plan with empty effects.
    */
   export interface Params {
-    readonly blockingGateIds: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,17 +115,23 @@ export namespace produceEffectPlan {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly namespaceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly planId: ActionParam.PrimitiveType<'string'>;
 
-    readonly plannedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly producedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
+
+    readonly totalPayloadBytes?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace produceEffectPlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invokes the Murakumo planner to produce a plan: blocked if any gate is unsatisfied, ready with effects if all gates are attested.
+     * Runs the tenso.murakumo planner: if all gates are satisfied, produces a ready plan with MST put-record effects; otherwise produces a blocked plan with empty effects.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: produceEffectPlan.Params,
@@ -132,29 +156,32 @@ export namespace produceEffectPlan {
 }
 
 /**
- * Invokes the Murakumo planner to produce a plan: blocked if any gate is unsatisfied, ready with effects if all gates are attested.
+ * Runs the tenso.murakumo planner: if all gates are satisfied, produces a ready plan with MST put-record effects; otherwise produces a blocked plan with empty effects.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} blockingGateIds
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} effectCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [namespaceId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} planId
- * @param {ActionParam.PrimitiveType<"timestamp">} [plannedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [producedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"double">} [totalPayloadBytes]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface produceEffectPlan extends ActionDefinition<produceEffectPlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'produceEffectPlan';
-    description: 'Invokes the Murakumo planner to produce a plan: blocked if any gate is unsatisfied, ready with effects if all gates are attested.';
+    description: 'Runs the tenso.murakumo planner: if all gates are satisfied, produces a ready plan with MST put-record effects; otherwise produces a blocked plan with empty effects.';
     displayName: 'Produce Effect Plan';
     modifiedEntities: {
       EffectPlan: {

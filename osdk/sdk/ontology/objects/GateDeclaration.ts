@@ -18,39 +18,34 @@ import type {
 
 export namespace GateDeclaration {
   export type PropertyKeys =
-    | 'attestationSetId'
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'declaredAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'gateId'
     | 'gateType'
     | 'governanceStatus'
     | 'isSatisfied'
-    | 'requiredAttestations'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiredCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringCells: $SingleLinkAccessor<ManifestCell>;
-    readonly gatedCells: ManifestCell.ObjectSet;
-    readonly satisfyingAttestationSets: $SingleLinkAccessor<AttestationSet>;
+    readonly cell: ManifestCell.ObjectSet;
+    readonly satisfiedGates: $SingleLinkAccessor<AttestationSet>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationSetId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationSetId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CellId'
-     */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,6 +67,12 @@ export namespace GateDeclaration {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,7 +81,7 @@ export namespace GateDeclaration {
      *
      *   display name: 'GateId'
      */
-    readonly gateId: $PropType['string'];
+    readonly gateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,9 +103,21 @@ export namespace GateDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'RequiredAttestations'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requiredAttestations: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiredCount'
+     */
+    readonly requiredCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -138,16 +151,16 @@ export interface GateDeclaration extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GateDeclaration';
-  primaryKeyApiName: 'gateId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GateDeclaration.ObjectSet;
     props: GateDeclaration.Props;
     linksType: GateDeclaration.Links;
     strictProps: GateDeclaration.StrictProps;
-    requiredProps: 'gateId';
+    requiredProps: 'entityId';
     apiName: 'GateDeclaration';
-    description: 'An individual gate requirement declared by a manifest cell that must be attested.';
+    description: 'A declared gate that must be satisfied by attestations before the planner emits any effects.';
     displayName: 'Gate Declaration';
     icon: {
       type: 'blueprint';
@@ -156,32 +169,25 @@ export interface GateDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringCells: $ObjectMetadata.Link<ManifestCell, false>;
-      gatedCells: $ObjectMetadata.Link<ManifestCell, true>;
-      satisfyingAttestationSets: $ObjectMetadata.Link<AttestationSet, false>;
+      cell: $ObjectMetadata.Link<ManifestCell, true>;
+      satisfiedGates: $ObjectMetadata.Link<AttestationSet, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationSetId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationSetId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CellId'
-       */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +209,12 @@ export interface GateDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -211,7 +223,7 @@ export interface GateDeclaration extends $ObjectTypeDefinition {
        *
        *   display name: 'GateId'
        */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      gateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,9 +245,21 @@ export interface GateDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequiredAttestations'
+       *   display name: 'OntologyVerificationState'
        */
-      requiredAttestations: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiredCount'
+       */
+      requiredCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -251,7 +275,7 @@ export interface GateDeclaration extends $ObjectTypeDefinition {
     };
     rid: 'ri.GateDeclaration';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -261,7 +285,7 @@ export const GateDeclaration = {
   type: 'object',
   apiName: 'GateDeclaration',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GateDeclaration',

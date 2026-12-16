@@ -14,9 +14,11 @@ export {
   AttestationSet,
   EffectPlan,
   GateDeclaration,
+  RepositoryAnchor,
   ManifestCell,
   MstPutRecordEffect,
   MurakumoNamespace,
+  SekaiShushuDomain,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitReadyEffects {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace emitReadyEffects {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,17 +53,17 @@ export namespace emitReadyEffects {
       nullable: false;
       type: 'string';
     };
-    isEmitted: {
-      displayName: 'IsEmitted';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    planId: {
-      displayName: 'PlanId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    payloadSizeBytes: {
+      displayName: 'PayloadSizeBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     recordKey: {
       displayName: 'RecordKey';
@@ -59,17 +71,23 @@ export namespace emitReadyEffects {
       nullable: false;
       type: 'string';
     };
-    recordValue: {
-      displayName: 'RecordValue';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sequenceOrder: {
+      displayName: 'SequenceOrder';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    targetNamespace: {
+      displayName: 'TargetNamespace';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    sequenceIndex: {
-      displayName: 'SequenceIndex';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace emitReadyEffects {
   };
 
   /**
-   * Marks all effects in a ready plan as emitted, transitioning them from planned to dispatched state.
+   * Emits individual MST put-record effects from a ready effect plan for downstream execution by the transfer service.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly effectId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEmitted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly planId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly payloadSizeBytes?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly recordKey: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordValue: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sequenceIndex: ActionParam.PrimitiveType<'integer'>;
+    readonly sequenceOrder?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly targetNamespace: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace emitReadyEffects {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks all effects in a ready plan as emitted, transitioning them from planned to dispatched state.
+     * Emits individual MST put-record effects from a ready effect plan for downstream execution by the transfer service.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitReadyEffects.Params,
@@ -132,29 +156,32 @@ export namespace emitReadyEffects {
 }
 
 /**
- * Marks all effects in a ready plan as emitted, transitioning them from planned to dispatched state.
+ * Emits individual MST put-record effects from a ready effect plan for downstream execution by the transfer service.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} effectId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEmitted]
- * @param {ActionParam.PrimitiveType<"string">} [planId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [payloadSizeBytes]
  * @param {ActionParam.PrimitiveType<"string">} recordKey
- * @param {ActionParam.PrimitiveType<"string">} recordValue
- * @param {ActionParam.PrimitiveType<"integer">} sequenceIndex
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [sequenceOrder]
+ * @param {ActionParam.PrimitiveType<"string">} targetNamespace
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitReadyEffects extends ActionDefinition<emitReadyEffects.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitReadyEffects';
-    description: 'Marks all effects in a ready plan as emitted, transitioning them from planned to dispatched state.';
+    description: 'Emits individual MST put-record effects from a ready effect plan for downstream execution by the transfer service.';
     displayName: 'Emit Ready Effects';
     modifiedEntities: {
       MstPutRecordEffect: {

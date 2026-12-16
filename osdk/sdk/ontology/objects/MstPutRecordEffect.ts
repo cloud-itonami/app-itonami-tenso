@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EffectPlan } from './EffectPlan.js';
+import type { MurakumoNamespace } from './MurakumoNamespace.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,34 @@ import type {
 
 export namespace MstPutRecordEffect {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'effectId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEmitted'
-    | 'planId'
+    | 'ontologyVerificationState'
+    | 'payloadSizeBytes'
     | 'recordKey'
-    | 'recordValue'
-    | 'sequenceIndex'
+    | 'repositoryAnchorId'
+    | 'sequenceOrder'
+    | 'targetNamespace'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly containingPlan: $SingleLinkAccessor<EffectPlan>;
+    readonly effects: $SingleLinkAccessor<EffectPlan>;
+    readonly namespace: MurakumoNamespace.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,13 +57,19 @@ export namespace MstPutRecordEffect {
      *
      *   display name: 'EffectId'
      */
-    readonly effectId: $PropType['string'];
+    readonly effectId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,15 +85,15 @@ export namespace MstPutRecordEffect {
     /**
      *   property status: active
      *
-     *   display name: 'IsEmitted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEmitted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'PayloadSizeBytes'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly payloadSizeBytes: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +103,21 @@ export namespace MstPutRecordEffect {
     /**
      *   property status: active
      *
-     *   display name: 'RecordValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordValue: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceIndex'
+     *   display name: 'SequenceOrder'
      */
-    readonly sequenceIndex: $PropType['integer'] | undefined;
+    readonly sequenceOrder: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetNamespace'
+     */
+    readonly targetNamespace: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +151,16 @@ export interface MstPutRecordEffect extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MstPutRecordEffect';
-  primaryKeyApiName: 'effectId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MstPutRecordEffect.ObjectSet;
     props: MstPutRecordEffect.Props;
     linksType: MstPutRecordEffect.Links;
     strictProps: MstPutRecordEffect.StrictProps;
-    requiredProps: 'effectId';
+    requiredProps: 'entityId';
     apiName: 'MstPutRecordEffect';
-    description: 'A single planned effect representing a put-record operation on the Merkle Sparse Tree (MST).';
+    description: 'A single MST put-record effect within an effect plan, representing one file transfer operation.';
     displayName: 'MST Put-Record Effect';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,25 @@ export interface MstPutRecordEffect extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingPlan: $ObjectMetadata.Link<EffectPlan, false>;
+      effects: $ObjectMetadata.Link<EffectPlan, false>;
+      namespace: $ObjectMetadata.Link<MurakumoNamespace, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'effectId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,13 +199,19 @@ export interface MstPutRecordEffect extends $ObjectTypeDefinition {
        *
        *   display name: 'EffectId'
        */
-      effectId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      effectId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +227,15 @@ export interface MstPutRecordEffect extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEmitted'
+       *   display name: 'OntologyVerificationState'
        */
-      isEmitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'PayloadSizeBytes'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadSizeBytes: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +245,21 @@ export interface MstPutRecordEffect extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordValue: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceIndex'
+       *   display name: 'SequenceOrder'
        */
-      sequenceIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetNamespace'
+       */
+      targetNamespace: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +275,7 @@ export interface MstPutRecordEffect extends $ObjectTypeDefinition {
     };
     rid: 'ri.MstPutRecordEffect';
     status: 'ACTIVE';
-    titleProperty: 'effectId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +285,7 @@ export const MstPutRecordEffect = {
   type: 'object',
   apiName: 'MstPutRecordEffect',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'effectId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MstPutRecordEffect',
