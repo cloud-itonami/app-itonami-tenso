@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MurakumoNamespace } from './MurakumoNamespace.js';
 import type { MstPutRecordEffect } from './MstPutRecordEffect.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,33 @@ import type {
 
 export namespace EffectPlan {
   export type PropertyKeys =
-    | 'blockingGateIds'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'effectCount'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'namespaceId'
+    | 'ontologyVerificationState'
     | 'planId'
-    | 'plannedAt'
+    | 'producedAt'
+    | 'repositoryAnchorId'
     | 'status'
+    | 'totalPayloadBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly effects: MstPutRecordEffect.ObjectSet;
-    readonly producingNamespace: $SingleLinkAccessor<MurakumoNamespace>;
+    readonly effect: MstPutRecordEffect.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlockingGateIds'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blockingGateIds: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +65,12 @@ export namespace EffectPlan {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +83,39 @@ export namespace EffectPlan {
     /**
      *   property status: active
      *
-     *   display name: 'NamespaceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly namespaceId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PlanId'
      */
-    readonly planId: $PropType['string'];
+    readonly planId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedAt'
+     *   display name: 'ProducedAt'
      */
-    readonly plannedAt: $PropType['timestamp'] | undefined;
+    readonly producedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Status'
      */
     readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalPayloadBytes'
+     */
+    readonly totalPayloadBytes: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +149,16 @@ export interface EffectPlan extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EffectPlan';
-  primaryKeyApiName: 'planId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EffectPlan.ObjectSet;
     props: EffectPlan.Props;
     linksType: EffectPlan.Links;
     strictProps: EffectPlan.StrictProps;
-    requiredProps: 'planId';
+    requiredProps: 'entityId';
     apiName: 'EffectPlan';
-    description: 'The output of the Murakumo planner: either blocked (gates unsatisfied) or ready (all gates attested, effects enumerated).';
+    description: 'The output of the planner: a plan of MST put-record effects produced when all gates are satisfied, or an empty plan when blocked.';
     displayName: 'Effect Plan';
     icon: {
       type: 'blueprint';
@@ -148,25 +167,24 @@ export interface EffectPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      effects: $ObjectMetadata.Link<MstPutRecordEffect, true>;
-      producingNamespace: $ObjectMetadata.Link<MurakumoNamespace, false>;
+      effect: $ObjectMetadata.Link<MstPutRecordEffect, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'planId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlockingGateIds'
+       *   display name: 'CanonicalTargetId'
        */
-      blockingGateIds: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +206,12 @@ export interface EffectPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +224,39 @@ export interface EffectPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NamespaceId'
+       *   display name: 'OntologyVerificationState'
        */
-      namespaceId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PlanId'
        */
-      planId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      planId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedAt'
+       *   display name: 'ProducedAt'
        */
-      plannedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Status'
        */
       status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalPayloadBytes'
+       */
+      totalPayloadBytes: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +272,7 @@ export interface EffectPlan extends $ObjectTypeDefinition {
     };
     rid: 'ri.EffectPlan';
     status: 'ACTIVE';
-    titleProperty: 'planId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +282,7 @@ export const EffectPlan = {
   type: 'object',
   apiName: 'EffectPlan',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'planId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EffectPlan',

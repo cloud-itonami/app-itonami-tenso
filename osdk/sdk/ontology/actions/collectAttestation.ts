@@ -11,16 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace collectAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationSetId: {
-      displayName: 'AttestationSetId';
+    attestationCount: {
+      displayName: 'AttestationCount';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    attestationId: {
+      displayName: 'AttestationId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     collectedAt: {
       displayName: 'CollectedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -35,17 +47,17 @@ export namespace collectAttestation {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    gateCount: {
-      displayName: 'GateCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,17 +65,17 @@ export namespace collectAttestation {
       nullable: false;
       type: 'string';
     };
-    isComplete: {
-      displayName: 'IsComplete';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    satisfiedGateCount: {
-      displayName: 'SatisfiedGateCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +92,30 @@ export namespace collectAttestation {
   };
 
   /**
-   * Adds an attestation to the set and re-evaluates whether all declared gates are now satisfied.
+   * Adds a cryptographic attestation to the attestation set, incrementing the count toward gate satisfaction.
    */
   export interface Params {
-    readonly attestationSetId: ActionParam.PrimitiveType<'string'>;
+    readonly attestationCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly collectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestationId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly collectedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateCount: ActionParam.PrimitiveType<'integer'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isComplete: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly satisfiedGateCount: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace collectAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Adds an attestation to the set and re-evaluates whether all declared gates are now satisfied.
+     * Adds a cryptographic attestation to the attestation set, incrementing the count toward gate satisfaction.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: collectAttestation.Params,
@@ -124,28 +140,30 @@ export namespace collectAttestation {
 }
 
 /**
- * Adds an attestation to the set and re-evaluates whether all declared gates are now satisfied.
+ * Adds a cryptographic attestation to the attestation set, incrementing the count toward gate satisfaction.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attestationSetId
- * @param {ActionParam.PrimitiveType<"timestamp">} [collectedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} attestationCount
+ * @param {ActionParam.PrimitiveType<"string">} attestationId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} collectedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} gateCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isComplete
- * @param {ActionParam.PrimitiveType<"integer">} satisfiedGateCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface collectAttestation extends ActionDefinition<collectAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'collectAttestation';
-    description: 'Adds an attestation to the set and re-evaluates whether all declared gates are now satisfied.';
+    description: 'Adds a cryptographic attestation to the attestation set, incrementing the count toward gate satisfaction.';
     displayName: 'Collect Attestation';
     modifiedEntities: {
       AttestationSet: {

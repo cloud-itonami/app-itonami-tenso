@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EffectPlan } from './EffectPlan.js';
+import type { ManifestCell } from './ManifestCell.js';
+import type { MstPutRecordEffect } from './MstPutRecordEffect.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,45 @@ import type {
 
 export namespace MurakumoNamespace {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
+    | 'cellCount'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'fullyQualifiedName'
     | 'governanceStatus'
-    | 'hasIo'
-    | 'lastModified'
     | 'namespaceId'
-    | 'sourceLineCount'
+    | 'namespaceName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedPlans: EffectPlan.ObjectSet;
+    readonly cells: $SingleLinkAccessor<ManifestCell>;
+    readonly effects: $SingleLinkAccessor<MstPutRecordEffect>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellCount'
+     */
+    readonly cellCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +72,15 @@ export namespace MurakumoNamespace {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FullyQualifiedName'
+     *   display name: 'ExecutionMode'
      */
-    readonly fullyQualifiedName: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +90,27 @@ export namespace MurakumoNamespace {
     /**
      *   property status: active
      *
-     *   display name: 'HasIo'
-     */
-    readonly hasIo: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastModified'
-     */
-    readonly lastModified: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'NamespaceId'
      */
-    readonly namespaceId: $PropType['string'];
+    readonly namespaceId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceLineCount'
+     *   display name: 'NamespaceName'
      */
-    readonly sourceLineCount: $PropType['integer'] | undefined;
+    readonly namespaceName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +144,16 @@ export interface MurakumoNamespace extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MurakumoNamespace';
-  primaryKeyApiName: 'namespaceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MurakumoNamespace.ObjectSet;
     props: MurakumoNamespace.Props;
     linksType: MurakumoNamespace.Links;
     strictProps: MurakumoNamespace.StrictProps;
-    requiredProps: 'namespaceId';
+    requiredProps: 'entityId';
     apiName: 'MurakumoNamespace';
-    description: 'The pure Clojure namespace tenso.murakumo that encapsulates the planner logic with no I/O, crypto, or network dependencies.';
+    description: 'A logical namespace within the Murakumo system that scopes manifest cells and effects.';
     displayName: 'Murakumo Namespace';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,37 @@ export interface MurakumoNamespace extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedPlans: $ObjectMetadata.Link<EffectPlan, true>;
+      cells: $ObjectMetadata.Link<ManifestCell, false>;
+      effects: $ObjectMetadata.Link<MstPutRecordEffect, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'namespaceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellCount'
+       */
+      cellCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,15 +208,15 @@ export interface MurakumoNamespace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FullyQualifiedName'
+       *   display name: 'ExecutionMode'
        */
-      fullyQualifiedName: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +226,27 @@ export interface MurakumoNamespace extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasIo'
-       */
-      hasIo: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastModified'
-       */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'NamespaceId'
        */
-      namespaceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      namespaceId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceLineCount'
+       *   display name: 'NamespaceName'
        */
-      sourceLineCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      namespaceName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +262,7 @@ export interface MurakumoNamespace extends $ObjectTypeDefinition {
     };
     rid: 'ri.MurakumoNamespace';
     status: 'ACTIVE';
-    titleProperty: 'namespaceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +272,7 @@ export const MurakumoNamespace = {
   type: 'object',
   apiName: 'MurakumoNamespace',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'namespaceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MurakumoNamespace',
